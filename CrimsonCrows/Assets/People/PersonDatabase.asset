@@ -17,27 +17,22 @@ MonoBehaviour:
     lastName: Wilson
     profession: Nurse
     status: 0
-    picture: {fileID: 0}
+    picture: {fileID: 21300000, guid: 9aa8248e1259cc14e8fc1098b4efc231, type: 3}
   - firstName: Liam
     lastName: Anderson
     profession: Carpenter
-    status: 0
-    picture: {fileID: 0}
+    status: 1
+    picture: {fileID: 21300000, guid: b4a9375b41f5dd34482a444cb426940a, type: 3}
   - firstName: Noah
     lastName: Thomas
     profession: Mechanic
     status: 0
-    picture: {fileID: 0}
-  - firstName: William
-    lastName: Jackson
-    profession: Farmer
-    status: 1
-    picture: {fileID: 0}
+    picture: {fileID: 21300000, guid: 19105cb908962d249a12391d3348ebeb, type: 3}
   - firstName: Sophia
     lastName: Martin
     profession: Lawyer
-    status: 0
-    picture: {fileID: 0}
+    status: 1
+    picture: {fileID: 21300000, guid: e7a52e3408b21874aa3dcb435c70d04e, type: 3}
   - firstName: Isabella
     lastName: Harris
     profession: Painter
