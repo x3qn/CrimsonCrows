@@ -2,9 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+//card where you pick picture, first name, last name, job and status
 public class PersonCard : MonoBehaviour
 {
     public PersonDatabase database;
+    public PicturePicker picturePicker;
     public int solutionIndex; //which person in the database is the correct answer
 
     public Image pictureImage;
@@ -14,8 +16,8 @@ public class PersonCard : MonoBehaviour
     public SearchableDropdown professionDropdown;
     public SearchableDropdown statusDropdown;
 
-    List<Sprite> pictures = new List<Sprite>(); //all pictures from the database
-    int pictureIndex = -1;                      //-1 = ? picture
+    Sprite selectedPicture; //null = unknown (?)
+    public Sprite SelectedPicture => selectedPicture; //picture that is set on this card
 
     void Start()
     {
@@ -28,7 +30,6 @@ public class PersonCard : MonoBehaviour
             firstNames.Add(p.firstName);
             lastNames.Add(p.lastName);
             professions.Add(p.profession);
-            if (p.picture != null && !pictures.Contains(p.picture)) pictures.Add(p.picture);
         }
 
         firstNameDropdown.SetOptions(firstNames);
@@ -38,27 +39,24 @@ public class PersonCard : MonoBehaviour
         ShowPicture();
     }
 
-    //">" button
-    public void NextPicture()
+    //called when the picture is clicked
+    public void OpenPicturePicker()
     {
-        pictureIndex++;
-        if (pictureIndex >= pictures.Count) pictureIndex = -1;
-        ShowPicture();
+        picturePicker.Open(this);
     }
 
-    //"<" button
-    public void PreviousPicture()
+    //called by the picture window
+    public void SetPicture(Sprite sprite)
     {
-        pictureIndex--;
-        if (pictureIndex < -1) pictureIndex = pictures.Count - 1;
+        selectedPicture = sprite;
         ShowPicture();
     }
 
     void ShowPicture()
     {
-        bool unknown = pictureIndex == -1;
+        bool unknown = selectedPicture == null;
         questionMark.SetActive(unknown);
-        pictureImage.sprite = unknown ? null : pictures[pictureIndex];
+        pictureImage.sprite = selectedPicture;
         pictureImage.color = unknown ? new Color(0.86f, 0.97f, 1f) : Color.white;
     }
 
@@ -66,9 +64,8 @@ public class PersonCard : MonoBehaviour
     public bool IsCorrect()
     {
         Person p = database.people[solutionIndex];
-        Sprite chosenPicture = pictureIndex == -1 ? null : pictures[pictureIndex];
 
-        return chosenPicture == p.picture
+        return selectedPicture == p.picture
             && firstNameDropdown.Value == p.firstName
             && lastNameDropdown.Value == p.lastName
             && professionDropdown.Value == p.profession

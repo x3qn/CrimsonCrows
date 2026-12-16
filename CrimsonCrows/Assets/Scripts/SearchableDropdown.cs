@@ -5,12 +5,12 @@ using UnityEngine.UI;
 //dropdown with a search bar
 public class SearchableDropdown : MonoBehaviour
 {
-    public Button openButton;      //field you click on
-    public Text captionText;       //shows selected value
-    public GameObject panel;       //popup with search bar and list
+    public Button openButton;      
+    public Text captionText;       
+    public GameObject panel;       
     public InputField searchField;
     public Transform listContainer;
-    public Button optionTemplate;  //inactive button that gets copied for every option
+    public Button optionTemplate;  
 
     public string unknownLabel = "UNKNOWN";
     public string Value { get; private set; }
@@ -27,12 +27,16 @@ public class SearchableDropdown : MonoBehaviour
     //sets available options
     public void SetOptions(List<string> values)
     {
-        options.Clear();
-        options.Add(unknownLabel);
+        List<string> sorted = new List<string>();
         foreach (string value in values)
         {
-            if (!options.Contains(value)) options.Add(value);
+            if (!sorted.Contains(value)) sorted.Add(value);
         }
+        sorted.Sort(); //a-z
+
+        options.Clear();
+        options.Add(unknownLabel);
+        options.AddRange(sorted);
         Select(unknownLabel);
     }
 
