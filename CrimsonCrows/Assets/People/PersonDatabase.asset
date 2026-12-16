@@ -37,7 +37,7 @@ MonoBehaviour:
     lastName: Harris
     profession: Painter
     status: 1
-    picture: {fileID: 0}
+    picture: {fileID: 21300000, guid: a6f9c5b27e6845040915c00ff45b9df2, type: 3}
   - firstName: Amelia
     lastName: Young
     profession: Musician

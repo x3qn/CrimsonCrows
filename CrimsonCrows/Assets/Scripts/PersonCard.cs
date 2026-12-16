@@ -16,11 +16,15 @@ public class PersonCard : MonoBehaviour
     public SearchableDropdown professionDropdown;
     public SearchableDropdown statusDropdown;
 
-    Sprite selectedPicture; //null = unknown (?)
+    Sprite selectedPicture; //null = unknown ("?")
     public Sprite SelectedPicture => selectedPicture; //picture that is set on this card
+    public bool IsLocked { get; private set; }       //locked cards cannot be changed anymore
 
     void Start()
     {
+        //tell the picture window that this card exists (needed for greying out used pictures)
+        if (!picturePicker.cards.Contains(this)) picturePicker.cards.Add(this);
+
         List<string> firstNames = new List<string>();
         List<string> lastNames = new List<string>();
         List<string> professions = new List<string>();
@@ -60,9 +64,23 @@ public class PersonCard : MonoBehaviour
         pictureImage.color = unknown ? new Color(0.86f, 0.97f, 1f) : Color.white;
     }
 
+    //called when the card is completed, nothing can be changed anymore
+    public void Lock()
+    {
+        IsLocked = true;
+        firstNameDropdown.Lock();
+        lastNameDropdown.Lock();
+        professionDropdown.Lock();
+        statusDropdown.Lock();
+
+        Button pictureButton = pictureImage.GetComponent<Button>();
+        if (pictureButton != null) pictureButton.interactable = false;
+    }
+
     //true if picture and all four fields match the solution person
     public bool IsCorrect()
     {
+        if (solutionIndex < 0 || solutionIndex >= database.people.Count) return false;
         Person p = database.people[solutionIndex];
 
         return selectedPicture == p.picture

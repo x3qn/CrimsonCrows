@@ -2,14 +2,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-//window where you pick a picture for a card, shows all pictures from the database
+//window where you pick a picture for a card + shows all pictures from the database
 public class PicturePicker : MonoBehaviour
 {
     public PersonDatabase database;
-    public List<PersonCard> cards = new List<PersonCard>(); //all cards in the scene
-    public GameObject panel;        //the window
-    public Transform gridContainer; //parent for all picture buttons
-    public Button pictureTemplate;  //inactive button with an Image child, gets copied for every picture
+    public List<PersonCard> cards = new List<PersonCard>(); 
+    public GameObject panel;        
+    public Transform gridContainer; 
+    public Button pictureTemplate;  
 
     PersonCard activeCard;
 
@@ -66,6 +66,9 @@ public class PicturePicker : MonoBehaviour
                 button.image.color = new Color(0.5f, 0.5f, 0.5f);
                 thumbnail.color = new Color(0.5f, 0.5f, 0.5f);
             }
+
+            //pictures on locked cards cannot be taken away
+            if (IsOnLockedCard(sprite)) button.interactable = false;
         }
     }
 
@@ -75,6 +78,16 @@ public class PicturePicker : MonoBehaviour
         foreach (PersonCard card in cards)
         {
             if (card.SelectedPicture == sprite) return true;
+        }
+        return false;
+    }
+
+    //true if a locked card has this picture
+    bool IsOnLockedCard(Sprite sprite)
+    {
+        foreach (PersonCard card in cards)
+        {
+            if (card.IsLocked && card.SelectedPicture == sprite) return true;
         }
         return false;
     }

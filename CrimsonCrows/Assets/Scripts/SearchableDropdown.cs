@@ -40,6 +40,13 @@ public class SearchableDropdown : MonoBehaviour
         Select(unknownLabel);
     }
 
+    //no more changes possible (used when the card is completed)
+    public void Lock()
+    {
+        openButton.interactable = false;
+        panel.SetActive(false);
+    }
+
     void TogglePanel()
     {
         bool open = !panel.activeSelf;
